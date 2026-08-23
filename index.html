@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 · Travel &amp; Transport Vocabulary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFE6CE;
+    --paper-light:#F8F2E1;
+    --card:#FFFDF6;
+    --ink:#1C3A4B;
+    --ink-soft:#3D5A6C;
+    --teal:#1F6E6E;
+    --teal-dark:#144F4F;
+    --red:#C1443C;
+    --blue:#2F5C8A;
+    --gold:#C99A2E;
+    --line:#c9bb92;
+    --shadow: 0 6px 18px rgba(28,58,75,0.14);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      repeating-linear-gradient(135deg, rgba(28,58,75,0.03) 0 2px, transparent 2px 26px),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Be Vietnam Pro', sans-serif;
+    min-height:100vh;
+  }
+  .stamp-font{font-family:'Special Elite', monospace;}
+  .mono{font-family:'DM Mono', monospace;}
+
+  a{color:inherit;}
+  ::selection{background:var(--gold); color:var(--ink);}
+
+  /* ---------- HEADER : boarding pass ---------- */
+  header.pass{
+    max-width:1040px;
+    margin:28px auto 0;
+    background:var(--card);
+    border:1.5px solid var(--ink);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    display:flex;
+    position:relative;
+    overflow:hidden;
+  }
+  .pass-main{
+    flex:1;
+    padding:26px 30px 22px;
+    position:relative;
+  }
+  .pass-main::after{
+    content:"";
+    position:absolute; right:0; top:0; bottom:0; width:0;
+    border-right:2px dashed var(--line);
+  }
+  .eyebrow{
+    font-family:'Special Elite', monospace;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--red);
+  }
+  .pass-main h1{
+    font-family:'Special Elite', monospace;
+    font-size:clamp(26px,4vw,38px);
+    margin:6px 0 4px;
+    line-height:1.1;
+    color:var(--ink);
+  }
+  .pass-sub{
+    color:var(--ink-soft);
+    font-size:14.5px;
+    max-width:520px;
+  }
+  .route{
+    margin-top:16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'DM Mono', monospace;
+    font-size:13px;
+    color:var(--teal-dark);
+  }
+  .route .dots{flex:1; border-top:2px dotted var(--line); position:relative; top:-3px;}
+  .pass-stub{
+    width:180px;
+    background:repeating-linear-gradient(45deg, var(--paper-light), var(--paper-light) 10px, #f1e9d2 10px, #f1e9d2 20px);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:16px;
+  }
+  .passport-circle{
+    width:74px;height:74px;border-radius:50%;
+    border:3px solid var(--red);
+    display:flex;align-items:center;justify-content:center;
+    transform:rotate(-8deg);
+    font-family:'Special Elite',monospace;
+    font-size:10px;text-align:center;line-height:1.25;
+    color:var(--red);
+    letter-spacing:.05em;
+  }
+  .pass-stub small{font-family:'DM Mono',monospace; font-size:11px; color:var(--ink-soft);}
+
+  /* ---------- NAV TABS ---------- */
+  nav.tabs{
+    max-width:1040px;
+    margin:22px auto 0;
+    display:flex;
+    gap:12px;
+    padding:0 4px;
+  }
+  nav.tabs button{
+    flex:1;
+    font-family:'Special Elite', monospace;
+    font-size:15px;
+    letter-spacing:.03em;
+    padding:13px 10px;
+    border:1.5px solid var(--ink);
+    background:var(--paper-light);
+    color:var(--ink);
+    border-radius:10px 10px 0 0;
+    cursor:pointer;
+    transition:.15s;
+    border-bottom:none;
+  }
+  nav.tabs button.active{
+    background:var(--ink);
+    color:var(--paper-light);
+  }
+  nav.tabs button:not(.active):hover{background:#e6dcc0;}
+
+  main{
+    max-width:1040px;
+    margin:0 auto 60px;
+    background:var(--card);
+    border:1.5px solid var(--ink);
+    border-radius:0 0 14px 14px;
+    box-shadow:var(--shadow);
+    padding:30px;
+  }
+  .view{display:none;}
+  .view.active{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+  section.block{margin-bottom:38px;}
+  section.block:last-child{margin-bottom:0;}
+  .block-head{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:8px;
+    margin-bottom:16px;
+  }
+  .block-head .gate{
+    font-family:'Special Elite',monospace;
+    background:var(--teal);
+    color:#fff;
+    font-size:11px;
+    padding:3px 9px;
+    border-radius:4px;
+    letter-spacing:.06em;
+  }
+  .block-head h2{font-size:19px; margin:0; font-family:'Special Elite', monospace; color:var(--ink);}
+  .block-desc{color:var(--ink-soft); font-size:13.5px; margin:-8px 0 16px;}
+
+  /* filter chips */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px;}
+  .chip{
+    font-size:12.5px;
+    padding:7px 13px;
+    border-radius:999px;
+    border:1.5px solid var(--ink);
+    background:var(--paper-light);
+    cursor:pointer;
+    font-weight:600;
+    color:var(--ink);
+    transition:.15s;
+  }
+  .chip.active{background:var(--red); color:#fff; border-color:var(--red);}
+  .chip:hover:not(.active){background:#e6dcc0;}
+
+  /* ---------- VOCAB CARDS (luggage tags) ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(230px,1fr));
+    gap:16px;
+  }
+  .tag{
+    perspective:1200px;
+    height:168px;
+    cursor:pointer;
+  }
+  .tag-inner{
+    position:relative;
+    width:100%; height:100%;
+    transition:transform .55s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .tag.flipped .tag-inner{transform:rotateY(180deg);}
+  .tag-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden;
+    border:1.5px solid var(--ink);
+    border-radius:12px;
+    padding:14px 16px;
+    display:flex;
+    flex-direction:column;
+    background:var(--paper-light);
+    box-shadow:0 3px 8px rgba(28,58,75,.10);
+  }
+  .tag-face::before{
+    content:"";
+    position:absolute; left:-7px; top:50%; transform:translateY(-50%);
+    width:14px;height:14px;border-radius:50%;
+    background:var(--card); border:1.5px solid var(--ink);
+  }
+  .tag-front{align-items:flex-start; justify-content:space-between;}
+  .tag-icon{font-size:30px; line-height:1;}
+  .tag-front .word{
+    font-family:'Special Elite', monospace;
+    font-size:18px;
+    color:var(--ink);
+    margin-top:8px;
+  }
+  .tag-front .pos{font-size:11px; color:var(--teal-dark); font-style:italic;}
+  .tag-front .hint{margin-top:auto; font-size:10.5px; color:var(--ink-soft); letter-spacing:.04em;}
+  .tag-back{
+    transform:rotateY(180deg);
+    background:var(--teal);
+    color:#fff;
+    justify-content:center;
+    gap:8px;
+  }
+  .tag-back .vi{font-weight:700; font-size:15px;}
+  .tag-back .ex{font-size:12px; line-height:1.4; opacity:.95; font-style:italic;}
+
+  /* ---------- reference tables ---------- */
+  .ref-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  .ref-table th{
+    text-align:left;
+    font-family:'Special Elite',monospace;
+    font-size:11.5px;
+    letter-spacing:.05em;
+    color:var(--teal-dark);
+    border-bottom:2px solid var(--ink);
+    padding:6px 10px;
+  }
+  .ref-table td{
+    padding:9px 10px;
+    border-bottom:1px dashed var(--line);
+    vertical-align:top;
+  }
+  .ref-table tr:hover td{background:var(--paper-light);}
+  .kw{color:var(--red); font-weight:700;}
+
+  /* ---------- PRACTICE ---------- */
+  .subtabs{display:flex; gap:10px; margin-bottom:22px; flex-wrap:wrap;}
+  .subtabs button{
+    font-family:'Special Elite',monospace;
+    font-size:13px;
+    padding:9px 16px;
+    border-radius:999px;
+    border:1.5px solid var(--ink);
+    background:var(--paper-light);
+    cursor:pointer;
+  }
+  .subtabs button.active{background:var(--gold); border-color:var(--gold); color:var(--ink);}
+  .exview{display:none;}
+  .exview.active{display:block;}
+
+  /* quiz */
+  .quiz-box{
+    background:var(--paper-light);
+    border:1.5px solid var(--ink);
+    border-radius:14px;
+    padding:26px;
+    position:relative;
+  }
+  .quiz-progress{display:flex; gap:6px; margin-bottom:18px;}
+  .quiz-progress span{
+    flex:1;height:6px;border-radius:4px;background:#ddd0a6;
+  }
+  .quiz-progress span.done{background:var(--teal);}
+  .quiz-progress span.now{background:var(--gold);}
+  .quiz-q{font-size:17px; font-weight:600; margin-bottom:18px; line-height:1.5;}
+  .quiz-q .blank{border-bottom:2px solid var(--ink); padding:0 4px;}
+  .quiz-opts{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .quiz-opts button{
+    text-align:left;
+    padding:12px 14px;
+    border-radius:9px;
+    border:1.5px solid var(--ink);
+    background:#fff;
+    cursor:pointer;
+    font-size:14.5px;
+    font-family:inherit;
+  }
+  .quiz-opts button:hover{background:var(--paper);}
+  .quiz-opts button.correct{background:#c9e4c5; border-color:#3a7d3a;}
+  .quiz-opts button.wrong{background:#f2c6c1; border-color:var(--red);}
+  .quiz-opts button:disabled{cursor:default;}
+  .quiz-foot{display:flex; justify-content:space-between; align-items:center; margin-top:20px;}
+  .next-btn{
+    font-family:'Special Elite',monospace;
+    background:var(--ink); color:#fff; border:none;
+    padding:10px 22px; border-radius:8px; cursor:pointer; font-size:13.5px;
+    visibility:hidden;
+  }
+  .next-btn.show{visibility:visible;}
+  .score-tag{font-family:'DM Mono',monospace; font-size:13px; color:var(--ink-soft);}
+  .stamp{
+    position:absolute;
+    top:14px; right:22px;
+    font-family:'Special Elite',monospace;
+    border:3px solid var(--red);
+    color:var(--red);
+    padding:6px 14px;
+    border-radius:8px;
+    transform:rotate(-9deg) scale(0);
+    opacity:0;
+    transition:transform .3s cubic-bezier(.34,1.6,.64,1), opacity .2s;
+    pointer-events:none;
+    font-size:14px;
+    letter-spacing:.05em;
+  }
+  .stamp.show{transform:rotate(-9deg) scale(1); opacity:1;}
+  .stamp.ok{border-color:#2f7d3a; color:#2f7d3a;}
+  .quiz-done{text-align:center; padding:20px 0;}
+  .quiz-done .big{font-family:'Special Elite',monospace; font-size:32px; margin:6px 0;}
+  .restart-btn{
+    font-family:'Special Elite',monospace;
+    background:var(--teal); color:#fff; border:none;
+    padding:10px 22px; border-radius:8px; cursor:pointer; margin-top:10px; font-size:13.5px;
+  }
+
+  /* matching */
+  .match-toolbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;}
+  .shuffle-btn{
+    font-family:'Special Elite',monospace;
+    background:var(--blue); color:#fff; border:none;
+    padding:9px 16px; border-radius:8px; cursor:pointer; font-size:13px;
+  }
+  .match-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;}
+  .match-tile{
+    border:1.5px solid var(--ink);
+    background:#fff;
+    border-radius:9px;
+    padding:14px 10px;
+    text-align:center;
+    font-size:13.5px;
+    cursor:pointer;
+    min-height:60px;
+    display:flex;align-items:center;justify-content:center;
+    transition:.15s;
+  }
+  .match-tile.en{font-weight:700; font-family:'Special Elite',monospace; font-size:13px;}
+  .match-tile.selected{background:var(--gold); border-color:var(--gold);}
+  .match-tile.matched{background:#c9e4c5; border-color:#3a7d3a; color:#3a7d3a; cursor:default;}
+  .match-tile.wrongflash{background:#f2c6c1; border-color:var(--red);}
+  .match-status{margin-top:14px; font-size:13.5px; color:var(--ink-soft);}
+
+  /* fill blank */
+  .fb-item{
+    display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+    padding:14px 4px; border-bottom:1px dashed var(--line);
+    font-size:14.5px;
+  }
+  .fb-item input{
+    font-family:'DM Mono',monospace;
+    border:none;
+    border-bottom:2px solid var(--ink);
+    background:transparent;
+    padding:4px 6px;
+    font-size:14px;
+    width:120px;
+    outline:none;
+  }
+  .fb-item input.correct{border-color:#2f7d3a; color:#2f7d3a;}
+  .fb-item input.incorrect{border-color:var(--red); color:var(--red);}
+  .fb-check{
+    font-family:'Special Elite',monospace;
+    background:var(--ink); color:#fff; border:none;
+    padding:5px 12px; border-radius:6px; cursor:pointer; font-size:11.5px;
+  }
+  .fb-note{font-size:11.5px; color:var(--ink-soft); width:100%;}
+  .bank{
+    display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 20px;
+    padding:14px; background:var(--paper-light); border-radius:10px; border:1px dashed var(--line);
+  }
+  .bank span{
+    font-family:'DM Mono',monospace; font-size:12px;
+    background:#fff; border:1px solid var(--line); padding:4px 9px; border-radius:6px;
+  }
+  .fb-check-all{
+    font-family:'Special Elite',monospace;
+    background:var(--red); color:#fff; border:none;
+    padding:11px 20px; border-radius:8px; cursor:pointer; font-size:13.5px; margin-top:16px;
+  }
+  .fb-score{margin-top:12px; font-family:'DM Mono',monospace; font-size:13.5px;}
+
+  /* ---------- coursebook exercises A-I ---------- */
+  .jumpnav{
+    display:flex; flex-wrap:wrap; gap:7px; margin-bottom:24px;
+    position:sticky; top:0; background:var(--card); padding:8px 0 12px; z-index:5;
+    border-bottom:1px dashed var(--line);
+  }
+  .jumpnav a{
+    font-family:'Special Elite',monospace;
+    font-size:12px;
+    border:1.5px solid var(--ink);
+    background:var(--paper-light);
+    padding:5px 10px;
+    border-radius:6px;
+    text-decoration:none;
+    color:var(--ink);
+  }
+  .jumpnav a:hover{background:var(--gold);}
+  .exsec{margin-bottom:44px; scroll-margin-top:70px;}
+  .exsec-head{
+    display:flex; align-items:center; gap:10px; margin-bottom:6px;
+  }
+  .exsec-letter{
+    width:30px;height:30px;border-radius:50%;
+    background:var(--red); color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Special Elite',monospace; font-size:14px; flex-shrink:0;
+  }
+  .exsec-title{font-family:'Special Elite',monospace; font-size:15.5px;}
+  .exsec-instr{color:var(--ink-soft); font-size:13px; margin:0 0 16px 40px;}
+  .exsec-body{margin-left:0;}
+
+  .mcq-item{margin-bottom:16px; padding:12px 14px; background:var(--paper-light); border-radius:10px; border:1px solid var(--line);}
+  .mcq-q{font-size:14px; margin-bottom:9px; line-height:1.5;}
+  .mcq-q .blank{font-weight:700; color:var(--red);}
+  .mcq-q .qnum{font-family:'DM Mono',monospace; font-weight:700; color:var(--teal-dark); margin-right:6px;}
+  .mcq-opts{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px;}
+  .mcq-opts button{
+    text-align:left; font-size:13px; padding:8px 11px;
+    border:1.5px solid var(--ink); background:#fff; border-radius:7px; cursor:pointer; font-family:inherit;
+  }
+  .mcq-opts button.selected{background:#dfe9ea; border-color:var(--teal);}
+  .mcq-opts button.correct{background:#c9e4c5; border-color:#3a7d3a;}
+  .mcq-opts button.wrong{background:#f2c6c1; border-color:var(--red);}
+
+  .checkbar{display:flex; align-items:center; gap:16px; margin-top:6px;}
+  .check-btn{
+    font-family:'Special Elite',monospace;
+    background:var(--ink); color:#fff; border:none;
+    padding:9px 18px; border-radius:8px; cursor:pointer; font-size:12.5px;
+  }
+  .result-tag{font-family:'DM Mono',monospace; font-size:13px; color:var(--ink-soft);}
+
+  .fill-row{
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+    padding:10px 4px; border-bottom:1px dashed var(--line); font-size:14px;
+  }
+  .fill-row .qn{font-family:'DM Mono',monospace; font-weight:700; color:var(--teal-dark); min-width:20px;}
+  .fill-row input{
+    font-family:'DM Mono',monospace; border:none; border-bottom:2px solid var(--ink);
+    background:transparent; padding:3px 6px; font-size:13.5px; width:140px; outline:none;
+  }
+  .fill-row input.correct{border-color:#2f7d3a; color:#2f7d3a;}
+  .fill-row input.incorrect{border-color:var(--red); color:var(--red);}
+  .fill-row .italic-hint{font-style:italic; color:var(--ink-soft); font-size:12px;}
+  .fill-row .cap-word{
+    font-family:'DM Mono',monospace; font-size:10.5px; letter-spacing:.05em;
+    background:var(--paper); border:1px solid var(--line); padding:2px 7px; border-radius:5px; color:var(--teal-dark);
+  }
+  .fill-row .correct-answer{font-size:11.5px; color:#2f7d3a; font-style:italic;}
+
+  .gtext{
+    background:var(--paper-light); border:1px solid var(--line); border-radius:10px;
+    padding:16px 18px; font-size:14.5px; line-height:2.1;
+  }
+  .gtext .gline{display:block; margin-bottom:2px;}
+  .gtext .qn{font-family:'DM Mono',monospace; color:var(--teal-dark); font-weight:700; margin-right:6px;}
+  .gword{
+    cursor:pointer; padding:1px 3px; border-radius:4px; border-bottom:2px solid transparent;
+  }
+  .gword:hover{background:#e6dcc0;}
+  .gword.picked{background:var(--gold); border-color:var(--gold);}
+  .gword.right{background:#c9e4c5; border-bottom-color:#3a7d3a;}
+  .gword.miss{background:#f2c6c1; border-bottom-color:var(--red); text-decoration:line-through;}
+
+  footer{
+    text-align:center; color:var(--ink-soft); font-size:12px; padding:20px 0 40px;
+  }
+
+  @media(max-width:640px){
+    header.pass{flex-direction:column;}
+    .pass-main::after{border-right:none; border-bottom:2px dashed var(--line);}
+    .pass-stub{width:auto; flex-direction:row; padding:14px;}
+    .quiz-opts{grid-template-columns:1fr;}
+    main{padding:20px;}
+  }
+
+  :focus-visible{outline:3px solid var(--blue); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header class="pass">
+  <div class="pass-main">
+    <div class="eyebrow">Unit 2 · Boarding Pass to Vocabulary</div>
+    <h1>Travel &amp; Transport</h1>
+    <div class="pass-sub">Học từ vựng chủ đề Du lịch &amp; Giao thông — nghĩa tiếng Anh, tiếng Việt, ví dụ minh hoạ, và bài luyện tập tương tác.</div>
+    <div class="route">
+      <span>ENGLISH</span><span class="dots"></span>✈<span class="dots"></span><span>TIẾNG VIỆT</span>
+    </div>
+  </div>
+  <div class="pass-stub">
+    <div class="passport-circle">UNIT<br>02</div>
+    <small>VOCAB CLASS</small>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="active" data-view="learn">📖 LEARN</button>
+  <button data-view="practice">✏️ PRACTICE</button>
+</nav>
+
+<main>
+
+  <!-- ================= LEARN VIEW ================= -->
+  <div class="view active" id="view-learn">
+
+    <section class="block">
+      <div class="block-head"><span class="gate">GATE A</span><h2>Topic Vocabulary in Contrast</h2></div>
+      <div class="block-desc">Nhấn vào từng tấm thẻ (luggage tag) để lật xem nghĩa tiếng Việt và ví dụ.</div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="vocabGrid"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="gate">GATE B</span><h2>Phrasal Verbs</h2></div>
+      <div class="block-desc">Các cụm động từ thường gặp khi đi lại, ở khách sạn, ra sân bay.</div>
+      <div class="grid" id="phrasalGrid"></div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="gate">GATE C</span><h2>Word Patterns</h2></div>
+      <div class="block-desc">Cấu trúc đi kèm — ghi nhớ giới từ / dạng động từ theo sau.</div>
+      <table class="ref-table">
+        <thead><tr><th>Word</th><th>Pattern</th><th>Ghi chú (VN)</th></tr></thead>
+        <tbody id="patternBody"></tbody>
+      </table>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><span class="gate">GATE D</span><h2>Word Formation</h2></div>
+      <div class="block-desc">Các dạng từ cùng họ — danh từ, tính từ, trạng từ.</div>
+      <table class="ref-table">
+        <thead><tr><th>Base word</th><th>Related forms</th></tr></thead>
+        <tbody id="familyBody"></tbody>
+      </table>
+    </section>
+
+  </div>
+
+  <!-- ================= PRACTICE VIEW ================= -->
+  <div class="view" id="view-practice">
+
+    <div class="subtabs">
+      <button class="active" data-ex="quiz">🛂 Passport Control Quiz</button>
+      <button data-ex="match">🧳 Baggage Claim Matching</button>
+      <button data-ex="fill">🛫 Departure Board Fill-in</button>
+      <button data-ex="book">📘 Workbook A–I</button>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="exview active" id="ex-quiz">
+      <div class="quiz-box">
+        <div class="stamp" id="stamp">CORRECT</div>
+        <div class="quiz-progress" id="quizProgress"></div>
+        <div id="quizBody"></div>
+      </div>
+    </div>
+
+    <!-- MATCHING -->
+    <div class="exview" id="ex-match">
+      <div class="match-toolbar">
+        <div class="block-desc" style="margin:0;">Nhấn một từ tiếng Anh rồi nhấn nghĩa tiếng Việt tương ứng.</div>
+        <button class="shuffle-btn" id="shuffleBtn">🔀 New Round</button>
+      </div>
+      <div class="match-grid" id="matchGrid"></div>
+      <div class="match-status" id="matchStatus"></div>
+    </div>
+
+    <!-- FILL IN BLANK -->
+    <div class="exview" id="ex-fill">
+      <div class="block-desc">Điền cụm động từ (phrasal verb) phù hợp vào chỗ trống.</div>
+      <div class="bank" id="fbBank"></div>
+      <div id="fbList"></div>
+      <button class="fb-check-all" id="fbCheckAll">Check all answers</button>
+      <div class="fb-score" id="fbScore"></div>
+    </div>
+
+    <!-- WORKBOOK A-I -->
+    <div class="exview" id="ex-book">
+      <div class="jumpnav" id="jumpnav"></div>
+      <div id="bookSections"></div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>Made for classroom practice · Unit 2, Travel &amp; Transport ✈️</footer>
+
+<script>
+/* ============ DATA ============ */
+const VOCAB = [
+  {en:"voyage", pos:"n", icon:"🚢", cat:"journeys", vi:"chuyến hải trình / chuyến đi dài (thường trên biển)", ex:"The voyage across the Pacific took three weeks."},
+  {en:"journey", pos:"n", icon:"🧭", cat:"journeys", vi:"hành trình, chuyến đi (thường đường dài)", ex:"It was a long journey from Hanoi to Hue by train."},
+  {en:"trip", pos:"n", icon:"🎒", cat:"journeys", vi:"chuyến đi (ngắn, có đi có về)", ex:"We're planning a weekend trip to Sa Pa."},
+  {en:"travel", pos:"n", icon:"✈️", cat:"journeys", vi:"việc đi du lịch nói chung (không đếm được)", ex:"Travel really broadens your mind."},
+  {en:"excursion", pos:"n", icon:"🚌", cat:"journeys", vi:"chuyến du ngoạn ngắn, mang tính giải trí", ex:"The school organised an excursion to the old town."},
+  {en:"view", pos:"n", icon:"🏞️", cat:"seeing", vi:"cảnh (những gì nhìn thấy từ một nơi)", ex:"There's a wonderful view of the bay from our room."},
+  {en:"sight", pos:"n", icon:"🗿", cat:"seeing", vi:"điểm tham quan / cảnh nổi bật, đáng chú ý", ex:"The Great Wall is one of the most famous sights in China."},
+  {en:"world", pos:"n", icon:"🌍", cat:"seeing", vi:"thế giới (hành tinh nơi ta sống)", ex:"She has travelled all over the world."},
+  {en:"earth", pos:"n", icon:"🌎", cat:"seeing", vi:"trái đất, mặt đất", ex:"You could feel the earth shake during the quake."},
+  {en:"area", pos:"n", icon:"🗺️", cat:"seeing", vi:"khu vực", ex:"This area is very popular with backpackers."},
+  {en:"territory", pos:"n", icon:"🚩", cat:"seeing", vi:"lãnh thổ (vùng đất thuộc quyền kiểm soát của ai/nước nào)", ex:"The soldiers accidentally crossed into enemy territory."},
+  {en:"season", pos:"n", icon:"🍂", cat:"time", vi:"mùa", ex:"Summer is the busiest tourist season here."},
+  {en:"period", pos:"n", icon:"⏳", cat:"time", vi:"giai đoạn, khoảng thời gian", ex:"There was a long dry period before the rains came."},
+  {en:"fare", pos:"n", icon:"💳", cat:"money", vi:"giá vé (tàu, xe, máy bay)", ex:"The bus fare has gone up again this year."},
+  {en:"ticket", pos:"n", icon:"🎫", cat:"money", vi:"vé", ex:"Don't forget to bring your boarding ticket."},
+  {en:"fee", pos:"n", icon:"💰", cat:"money", vi:"phí, lệ phí", ex:"There's a small entrance fee for the museum."},
+  {en:"miss", pos:"v", icon:"⏰", cat:"verbs", vi:"lỡ (chuyến đi, cơ hội)", ex:"We missed the last train home."},
+  {en:"lose", pos:"v", icon:"🗝️", cat:"verbs", vi:"mất, làm mất", ex:"He lost his passport at the airport."},
+  {en:"take", pos:"v", icon:"🚕", cat:"verbs", vi:"đưa (ai / cái gì) đi", ex:"Can you take me to the station, please?"},
+  {en:"bring", pos:"v", icon:"🎒", cat:"verbs", vi:"mang theo, mang đến", ex:"Bring your umbrella — it might rain."},
+  {en:"go", pos:"v", icon:"🚶", cat:"verbs", vi:"đi, di chuyển đến", ex:"We're going to Da Nang this summer."},
+  {en:"book", pos:"v", icon:"🗓️", cat:"verbs", vi:"đặt trước (vé, phòng)", ex:"I've booked a room for two nights."},
+  {en:"keep", pos:"v", icon:"🤝", cat:"verbs", vi:"giữ", ex:"You can keep the map as a souvenir."},
+  {en:"arrive", pos:"v", icon:"🛬", cat:"verbs", vi:"đến nơi", ex:"What time does the flight arrive?"},
+  {en:"reach", pos:"v", icon:"🏁", cat:"verbs", vi:"đến / tới được nơi nào đó", ex:"We finally reached the summit at noon."},
+  {en:"live", pos:"v", icon:"🏠", cat:"verbs", vi:"sống, cư trú (lâu dài)", ex:"She has lived in Hoi An for ten years."},
+  {en:"stay", pos:"v", icon:"🛎️", cat:"verbs", vi:"ở lại, lưu trú (tạm thời)", ex:"We stayed at a small guesthouse near the beach."},
+  {en:"border", pos:"n", icon:"🛂", cat:"borders", vi:"biên giới", ex:"They crossed the border into Laos at dawn."},
+  {en:"edge", pos:"n", icon:"📐", cat:"borders", vi:"mép, rìa, cạnh", ex:"The village sits on the edge of the forest."},
+  {en:"line", pos:"n", icon:"📏", cat:"borders", vi:"đường thẳng, vạch kẻ", ex:"Draw a line to mark the route on the map."},
+  {en:"length", pos:"n", icon:"📏", cat:"borders", vi:"chiều dài", ex:"The bridge is 200 metres in length."},
+  {en:"distance", pos:"n", icon:"📍", cat:"borders", vi:"khoảng cách", ex:"What's the distance between the two cities?"},
+  {en:"guide", pos:"n/v", icon:"🧑‍✈️", cat:"borders", vi:"hướng dẫn viên; chỉ đường, hướng dẫn", ex:"Our guide showed us around the old town."},
+  {en:"lead", pos:"v", icon:"🚏", cat:"borders", vi:"dẫn đường, dẫn đầu", ex:"This path leads down to the harbour."},
+  {en:"native", pos:"adj", icon:"🏡", cat:"borders", vi:"bản địa, (thuộc) quê hương", ex:"English is not her native language."},
+  {en:"home", pos:"n", icon:"🏠", cat:"borders", vi:"quê nhà, nhà", ex:"After months abroad, it was good to be home."},
+];
+
+const PHRASALS = [
+  {en:"catch up with", icon:"🏃", vi:"bắt kịp, theo kịp", ex:"I ran to catch up with the tour group."},
+  {en:"check in", icon:"🛎️", vi:"làm thủ tục nhận phòng / lên máy bay", ex:"We checked in at the airport two hours early."},
+  {en:"check out", icon:"🚪", vi:"trả phòng khách sạn; (hoặc: điều tra)", ex:"You must check out of the hotel before noon."},
+  {en:"drop off", icon:"🚗", vi:"cho ai xuống xe; (hoặc: ngủ gật)", ex:"Could you drop me off at the station?"},
+  {en:"get back", icon:"🔙", vi:"trở về", ex:"We got back from our trip late last night."},
+  {en:"go away", icon:"🏖️", vi:"đi nghỉ, đi chơi xa", ex:"They're going away for the whole weekend."},
+  {en:"keep up with", icon:"🚶", vi:"theo kịp, giữ tốc độ ngang bằng", ex:"It was hard to keep up with the fast walkers."},
+  {en:"make for", icon:"🧭", vi:"đi về hướng", ex:"The ship made for the nearest port."},
+  {en:"pick up", icon:"🚕", vi:"đón ai đó (bằng xe)", ex:"I'll pick you up from the airport at nine."},
+  {en:"pull in", icon:"🅿️", vi:"tấp xe vào lề đường", ex:"The taxi pulled in outside the hotel."},
+  {en:"run over", icon:"⚠️", vi:"cán / đâm phải ai đó bằng xe", ex:"Drive carefully — a dog was nearly run over here."},
+  {en:"see off", icon:"👋", vi:"tiễn ai đó (đi)", ex:"My family came to the airport to see me off."},
+  {en:"set out / off", icon:"🌅", vi:"bắt đầu một hành trình", ex:"We set off early to avoid the traffic."},
+  {en:"take off", icon:"🛫", vi:"(máy bay) cất cánh", ex:"The plane took off right on schedule."},
+  {en:"turn round", icon:"🔄", vi:"quay đầu, quay lại hướng ngược lại", ex:"We had to turn round because the road was closed."},
+];
+
+const PATTERNS = [
+  {w:"afraid", p:"afraid of sth/sb/doing; afraid to do", n:"sợ điều gì / ai / việc gì"},
+  {w:"arrange", p:"arrange sth (with sb); arrange for sb to do", n:"sắp xếp, thu xếp"},
+  {w:"arrive", p:"arrive in/at a place; arrive here/there", n:"in = thành phố/nước; at = địa điểm cụ thể"},
+  {w:"continue", p:"continue sth/doing; continue to do; continue with sth", n:"tiếp tục"},
+  {w:"differ", p:"differ from sth/sb", n:"khác với"},
+  {w:"dream", p:"dream about/of sth/sb/doing", n:"mơ về, ước mơ"},
+  {w:"invite", p:"invite sb to do", n:"mời ai làm gì"},
+  {w:"keen", p:"keen to do; keen on sth/sb/doing", n:"thích, hào hứng với"},
+  {w:"live", p:"live in/at a place; live on/for sth; live here/there", n:"sống ở đâu / sống vì điều gì"},
+  {w:"regret", p:"regret (not) doing; regret sth; regret to tell/inform you", n:"hối tiếc"},
+  {w:"think", p:"think of/about sth/sb/doing", n:"nghĩ về"},
+  {w:"write", p:"write about sb/sth/doing; write (sth) to sb; write sb sth; write sth down", n:"viết về / viết cho ai / ghi lại"},
+];
+
+const FAMILIES = [
+  {b:"arrange", f:"rearrange, arrangement"},
+  {b:"arrive", f:"arrival"},
+  {b:"broad", f:"breadth, broaden"},
+  {b:"culture", f:"cultural(ly), (un)cultured"},
+  {b:"differ", f:"different(ly), difference"},
+  {b:"direct", f:"indirect, direction, director, (in)directly"},
+  {b:"distant", f:"distantly, distance"},
+  {b:"enter", f:"entrance"},
+  {b:"inhabit", f:"inhabitant"},
+  {b:"photograph", f:"photography, photographer, photographic"},
+  {b:"recognise", f:"(un)recognisable, recognition"},
+  {b:"time", f:"timetable"},
+  {b:"tour", f:"tourism, tourist"},
+  {b:"world", f:"worldwide"},
+];
+
+const CATS = [
+  {id:"all", label:"All words"},
+  {id:"journeys", label:"Journeys"},
+  {id:"seeing", label:"Seeing & places"},
+  {id:"time", label:"Time"},
+  {id:"money", label:"Money"},
+  {id:"verbs", label:"Verbs"},
+  {id:"borders", label:"Borders & measures"},
+];
+
+/* ============ RENDER: LEARN ============ */
+const chipsEl = document.getElementById('chips');
+CATS.forEach(c=>{
+  const b = document.createElement('button');
+  b.className = 'chip' + (c.id==='all' ? ' active' : '');
+  b.textContent = c.label;
+  b.dataset.cat = c.id;
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderVocab(c.id);
+  });
+  chipsEl.appendChild(b);
+});
+
+function tagCard(item){
+  return `<div class="tag">
+    <div class="tag-inner">
+      <div class="tag-face tag-front">
+        <div class="tag-icon">${item.icon}</div>
+        <div>
+          <div class="word">${item.en}</div>
+          <div class="pos">${item.pos}</div>
+        </div>
+        <div class="hint">tap to flip →</div>
+      </div>
+      <div class="tag-face tag-back">
+        <div class="vi">${item.vi}</div>
+        <div class="ex">"${item.ex}"</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderVocab(cat){
+  const grid = document.getElementById('vocabGrid');
+  const list = cat==='all' ? VOCAB : VOCAB.filter(v=>v.cat===cat);
+  grid.innerHTML = list.map(tagCard).join('');
+  attachFlip(grid);
+}
+function attachFlip(container){
+  container.querySelectorAll('.tag').forEach(t=>{
+    t.addEventListener('click', ()=> t.classList.toggle('flipped'));
+  });
+}
+renderVocab('all');
+
+const phrasalGrid = document.getElementById('phrasalGrid');
+phrasalGrid.innerHTML = PHRASALS.map(tagCard).join('');
+attachFlip(phrasalGrid);
+
+document.getElementById('patternBody').innerHTML = PATTERNS.map(p=>
+  `<tr><td class="kw">${p.w}</td><td>${p.p}</td><td>${p.n}</td></tr>`
+).join('');
+
+document.getElementById('familyBody').innerHTML = FAMILIES.map(f=>
+  `<tr><td class="kw">${f.b}</td><td>${f.f}</td></tr>`
+).join('');
+
+/* ============ TAB SWITCHING ============ */
+document.querySelectorAll('nav.tabs button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+b.dataset.view).classList.add('active');
+  });
+});
+document.querySelectorAll('.subtabs button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('.subtabs button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.exview').forEach(v=>v.classList.remove('active'));
+    document.getElementById('ex-'+b.dataset.ex).classList.add('active');
+  });
+});
+
+/* ============ QUIZ ============ */
+const QUESTIONS = [
+  {q:'We ______ the last bus, so we had to walk home.', opts:['missed','lost','left','dropped'], a:0},
+  {q:'Could you ______ me ______ at the airport at 6am?', opts:['pick / up','take / off','check / in','see / off'], a:0},
+  {q:'The ______ from Hanoi to Hue was surprisingly cheap.', opts:['ticket','fare','fee','price'], a:1},
+  {q:'Our tour ______ showed us around the ancient temple.', opts:['native','guide','lead','border'], a:1},
+  {q:'The plane will ______ in about ten minutes.', opts:['arrive','reach','take off','check out'], a:2},
+  {q:'The Eiffel Tower is a famous ______ in Paris.', opts:['view','sight','scene','area'], a:1},
+  {q:'We had to ______ because the bridge ahead was closed.', opts:['turn round','pull in','drop off','set out'], a:0},
+  {q:'I always ______ my flights online before travelling.', opts:['keep','book','take','bring'], a:1},
+  {q:'It is a small country, but it has a long ______ with three neighbours.', opts:['edge','line','border','distance'], a:2},
+  {q:'They live near the ______ of the city, close to the fields.', opts:['edge','border','length','territory'], a:0},
+  {q:'My family came to the station to ______ me ______ before my trip.', opts:['see / off','pick / up','drop / off','catch / up'], a:0},
+  {q:'From our hotel room, there is a beautiful ______ of the mountains.', opts:['sight','view','world','scene'], a:1},
+];
+
+let quizIndex = 0, quizScore = 0, quizLocked = false;
+
+function renderQuizProgress(){
+  const p = document.getElementById('quizProgress');
+  p.innerHTML = QUESTIONS.map((_,i)=>{
+    let cls = '';
+    if(i < quizIndex) cls='done';
+    else if(i === quizIndex) cls='now';
+    return `<span class="${cls}"></span>`;
+  }).join('');
+}
+
+function renderQuiz(){
+  if(quizIndex >= QUESTIONS.length){
+    document.getElementById('quizBody').innerHTML = `
+      <div class="quiz-done">
+        <div class="eyebrow" style="color:var(--teal-dark)">FINAL BOARDING</div>
+        <div class="big stamp-font">${quizScore} / ${QUESTIONS.length}</div>
+        <div>You collected ${quizScore} passport stamps!</div>
+        <button class="restart-btn" id="restartQuiz">Fly again ✈️</button>
+      </div>`;
+    renderQuizProgress();
+    document.getElementById('restartQuiz').addEventListener('click', ()=>{
+      quizIndex = 0; quizScore = 0; renderQuiz();
+    });
+    return;
+  }
+  quizLocked = false;
+  const item = QUESTIONS[quizIndex];
+  renderQuizProgress();
+  document.getElementById('quizBody').innerHTML = `
+    <div class="quiz-q">${quizIndex+1}. ${item.q}</div>
+    <div class="quiz-opts">
+      ${item.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-foot">
+      <span class="score-tag">Score: ${quizScore} / ${QUESTIONS.length}</span>
+      <button class="next-btn" id="nextQ">Next stamp →</button>
+    </div>`;
+  document.querySelectorAll('#quizBody .quiz-opts button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      if(quizLocked) return;
+      quizLocked = true;
+      const i = Number(btn.dataset.i);
+      const stamp = document.getElementById('stamp');
+      document.querySelectorAll('#quizBody .quiz-opts button').forEach(b=>b.disabled=true);
+      if(i === item.a){
+        btn.classList.add('correct');
+        quizScore++;
+        stamp.textContent = 'CORRECT';
+        stamp.className = 'stamp ok show';
+      }else{
+        btn.classList.add('wrong');
+        document.querySelectorAll('#quizBody .quiz-opts button')[item.a].classList.add('correct');
+        stamp.textContent = 'TRY AGAIN';
+        stamp.className = 'stamp show';
+      }
+      document.getElementById('nextQ').classList.add('show');
+      document.querySelector('.score-tag').textContent = `Score: ${quizScore} / ${QUESTIONS.length}`;
+    });
+  });
+  document.getElementById('nextQ').addEventListener('click', ()=>{
+    document.getElementById('stamp').className = 'stamp';
+    quizIndex++;
+    renderQuiz();
+  });
+}
+renderQuiz();
+
+/* ============ MATCHING ============ */
+const ALL_MATCH_SOURCE = [...VOCAB, ...PHRASALS];
+let matchFirst = null, matchLock = false, matchedCount = 0, matchTotal = 0;
+
+function newMatchRound(){
+  matchFirst = null; matchLock = false; matchedCount = 0;
+  const shuffled = [...ALL_MATCH_SOURCE].sort(()=>Math.random()-0.5).slice(0,8);
+  matchTotal = shuffled.length;
+  const tiles = [];
+  shuffled.forEach((item, idx)=>{
+    tiles.push({pairId:idx, type:'en', text:item.en});
+    tiles.push({pairId:idx, type:'vi', text:item.vi});
+  });
+  tiles.sort(()=>Math.random()-0.5);
+  const grid = document.getElementById('matchGrid');
+  grid.innerHTML = tiles.map((t,i)=>
+    `<div class="match-tile ${t.type}" data-pair="${t.pairId}" data-idx="${i}">${t.text}</div>`
+  ).join('');
+  document.getElementById('matchStatus').textContent = `Matched 0 / ${matchTotal} pairs`;
+  grid.querySelectorAll('.match-tile').forEach(tile=>{
+    tile.addEventListener('click', ()=> onMatchClick(tile));
+  });
+}
+
+function onMatchClick(tile){
+  if(matchLock) return;
+  if(tile.classList.contains('matched') || tile.classList.contains('selected')) return;
+  if(!matchFirst){
+    matchFirst = tile;
+    tile.classList.add('selected');
+    return;
+  }
+  if(tile === matchFirst) return;
+  const secondTile = tile;
+  if(matchFirst.dataset.pair === secondTile.dataset.pair){
+    matchFirst.classList.remove('selected');
+    matchFirst.classList.add('matched');
+    secondTile.classList.add('matched');
+    matchedCount++;
+    document.getElementById('matchStatus').textContent = `Matched ${matchedCount} / ${matchTotal} pairs`;
+    matchFirst = null;
+    if(matchedCount === matchTotal){
+      document.getElementById('matchStatus').textContent = `🎉 All ${matchTotal} pairs matched! Nice work.`;
+    }
+  }else{
+    matchLock = true;
+    secondTile.classList.add('wrongflash');
+    matchFirst.classList.add('wrongflash');
+    setTimeout(()=>{
+      matchFirst.classList.remove('selected','wrongflash');
+      secondTile.classList.remove('wrongflash');
+      matchFirst = null;
+      matchLock = false;
+    }, 550);
+  }
+}
+document.getElementById('shuffleBtn').addEventListener('click', newMatchRound);
+newMatchRound();
+
+/* ============ FILL IN BLANK ============ */
+const FB_SENTENCES = [
+  {before:"We", after:"at the hotel and went straight to our room.", answer:["checked in","check in"], hint:"register at a hotel"},
+  {before:"Could you", after:"me at the airport tomorrow morning?", answer:["pick up","pick me up"], hint:"stop in a vehicle to give someone a lift", wordOnly:"pick up"},
+  {before:"The plane is about to", after:"— please fasten your seatbelt.", answer:["take off"], hint:"leave the ground"},
+  {before:"We", after:"early to avoid the morning traffic.", answer:["set off","set out"], hint:"start a journey"},
+  {before:"My friends came to", after:"me before my flight to Japan.", answer:["see off","see me off"], hint:"go to see someone leave", wordOnly:"see off"},
+  {before:"The taxi", after:"just outside the station entrance.", answer:["pulled in"], hint:"stop by the side of the road"},
+  {before:"It's hard to", after:"her — she walks so fast!", answer:["keep up with"], hint:"stay at the same point/level as"},
+];
+
+const bank = document.getElementById('fbBank');
+bank.innerHTML = ["check in","pick up","take off","set off","see off","pull in","keep up with"]
+  .map(w=>`<span>${w}</span>`).join('');
+
+const fbList = document.getElementById('fbList');
+fbList.innerHTML = FB_SENTENCES.map((s,i)=>`
+  <div class="fb-item">
+    <span>${s.before}</span>
+    <input type="text" id="fb${i}" placeholder="phrasal verb">
+    <span>${s.after}</span>
+    <span class="fb-note">💡 ${s.hint}</span>
+  </div>
+`).join('');
+
+document.getElementById('fbCheckAll').addEventListener('click', ()=>{
+  let correct = 0;
+  FB_SENTENCES.forEach((s,i)=>{
+    const input = document.getElementById('fb'+i);
+    const val = input.value.trim().toLowerCase();
+    const ok = s.answer.some(a=>a.toLowerCase()===val);
+    input.classList.remove('correct','incorrect');
+    input.classList.add(ok ? 'correct' : 'incorrect');
+    if(ok) correct++;
+  });
+  document.getElementById('fbScore').textContent =
+    `Score: ${correct} / ${FB_SENTENCES.length} — ${correct===FB_SENTENCES.length ? 'Perfect boarding! 🛫' : 'Check the red boxes and try again.'}`;
+});
+
+/* ================= WORKBOOK A - I ================= */
+
+/* ---- A: choose the correct answer (4 options) ---- */
+const SEC_A = [
+  {t:"You need a passport to cross the ______ between Mexico and the United States.", o:["edge","line","border","rim"], a:2},
+  {t:"The hotel where we are ______ is quite luxurious.", o:["living","remaining","existing","staying"], a:3},
+  {t:"When you ______ your destination, your tour guide will meet you at the airport.", o:["arrive","get","reach","achieve"], a:2},
+  {t:"It can be quite busy here during the tourist ______.", o:["season","period","phase","stage"], a:0},
+  {t:"David ______ me to the train station every morning.", o:["goes","takes","has","makes"], a:1},
+  {t:"I always enjoy our school ______ to France.", o:["excursion","journey","trip","travel"], a:2},
+  {t:"Hurry up, or we'll ______ the bus!", o:["avoid","miss","drop","lose"], a:1},
+  {t:"The brochure says that the hotel has a great ______ of the sea.", o:["appearance","look","sight","view"], a:3},
+  {t:"I must remember to ______ a souvenir back from Spain for my grandmother.", o:["go","take","bring","keep"], a:2},
+  {t:"The ______ from London to Berlin is about 919 kilometres.", o:["measure","length","gap","distance"], a:3},
+  {t:"Make sure you ______ a hotel before you come to our island, especially in the summer.", o:["book","keep","put","take"], a:0},
+  {t:"I live in Barcelona, but my ______ town is Madrid.", o:["birth","home","native","origin"], a:1},
+];
+
+/* ---- B: circle the correct word (2 options) ---- */
+const SEC_B = [
+  {t:"I hope to go on a trip round the ______ one day.", o:["world","earth"], a:0},
+  {t:"You learn a lot about the local ______ by speaking to local people.", o:["territory","area"], a:1},
+  {t:"It's good to have someone to ______ you when you are on holiday.", o:["lead","guide"], a:1},
+  {t:"I get the train to work every day and the ______ is quite expensive.", o:["fare","fee"], a:0},
+  {t:"Captain Cook discovered Australia on a ______ to the Pacific.", o:["voyage","travel"], a:0},
+  {t:"Most tourist attractions in London charge an admission ______.", o:["fee","ticket"], a:0},
+  {t:"The sunset over Niagara Falls really is a magnificent ______.", o:["look","sight"], a:1},
+];
+
+/* ---- F: word patterns (4 options) ---- */
+const SEC_F = [
+  {t:"I've always dreamt ______ China.", o:["to visit","of visiting","I visit","visit"], a:1},
+  {t:"The travel agency is arranging for us ______ at a really nice hotel.", o:["stay","of staying","to stay","staying"], a:2},
+  {t:"My dad says he always regrets ______ more.", o:["to not travel","not travelling","he not travel","of not travelling"], a:1},
+  {t:"John seems keen ______ how to drive as soon as he can.", o:["of learning","he learn","for learn","to learn"], a:3},
+  {t:"Now, class, I'd like you all to write ______ a description of your last holiday.", o:["me","to me","it me","about me"], a:1},
+  {t:"When you arrive ______, have your passport ready.", o:["to the airport","in the airport","on the airport","at the airport"], a:3},
+  {t:"The Joneses have invited us ______ to Australia with them this summer.", o:["going","for going","about going","to go"], a:3},
+  {t:"The in-flight entertainment may differ ______ that advertised.", o:["to","from","in","at"], a:1},
+];
+
+/* ---- C: phrasal verbs from box, correct form ---- */
+const SEC_C_BANK = ["catch","check","get","go","make","pick","pull","see"];
+const SEC_C = [
+  {before:"Let's go to the airport to", after:"Grandpa off when he flies back home.", ans:["see"]},
+  {before:"If it starts to rain,", after:"for a nearby cave to wait for it to pass.", ans:["make"]},
+  {before:"We would like to remind all guests that they must", after:"out before midday.", ans:["check"]},
+  {before:"Please", after:"in and stop so that I can buy something to drink.", ans:["pull"]},
+  {before:"Every Saturday night my dad", after:"us up outside the cinema.", ans:["picks"]},
+  {before:"I think the neighbours have", after:"away for the weekend.", ans:["gone"]},
+  {before:"John's up ahead so Greg is pedalling fast to", after:"up with him.", ans:["catch"]},
+  {before:"We're going on holiday tomorrow, but we'll call you when we", after:"back.", ans:["get"]},
+];
+
+/* ---- D: rewrite with a phrasal verb ---- */
+const SEC_D = [
+  {before:"We can", italic:"(start our journey)", after:"towards the mountains at dawn.", ans:["set off","set out"]},
+  {before:"Dad fetched the luggage while Mum", italic:"(registered)", after:"at the hotel.", ans:["checked in"]},
+  {before:"I asked the taxi driver to", italic:"(let me get out)", after:"outside the train station.", ans:["drop me off"]},
+  {before:"Oh, no! I've forgotten my passport! We'll have to", italic:"(go back)", after:"and get it!", ans:["get back"]},
+  {before:"The most exciting moment is when the plane", italic:"(leaves the ground)", after:"", ans:["takes off"]},
+  {before:"Stop the car! I think we've", italic:"(hit)", after:"a dog.", ans:["run over"]},
+  {before:"I don't think a horse can ever", italic:"(stay at the same speed as)", after:"a car.", ans:["keep up with"]},
+];
+
+/* ---- E: one word in each gap ---- */
+const SEC_E = [
+  {before:"The speed", after:"in towns is 50 km/h and you shouldn't go faster than that.", ans:["limit"]},
+  {before:"Why don't we", after:"the scenic route along the coast?", ans:["take"]},
+  {before:"If you buy your plane ticket", after:"advance, it's often cheaper than if you wait.", ans:["in"]},
+  {before:"I can't remember the name of the hotel we stayed at off the", after:"of my head.", ans:["top"]},
+  {before:"I'm sorry I'm late! I", after:"my way and had to ask for directions.", ans:["lost"]},
+  {before:"My mum's away in Germany on a business", after:"at the moment.", ans:["trip"]},
+  {before:"The bank? Well, turn left here, then go", after:"ahead for a kilometre and it's on the left.", ans:["straight"]},
+  {before:"If you look on your left-hand", after:"as we turn this corner, you'll see Big Ben.", ans:["side"]},
+  {before:"I'll look round the shops in the morning and then", after:"sightseeing in the afternoon.", ans:["go"]},
+  {before:"My grandma hasn't driven since she", after:"an accident last year.", ans:["had"]},
+  {before:"I love visiting foreign places,", after:"the sights and learning about other cultures.", ans:["seeing"]},
+  {before:"During the 70s, many British people started to go", after:"holiday to Spain.", ans:["on"]},
+  {before:"While you're in London, you should take a tour", after:"the Houses of Parliament.", ans:["of"]},
+];
+
+/* ---- G: find the extra word ---- */
+const SEC_G_LINES = [
+  "Oh, let me tell you about our trip. Did you know that Sara is afraid of be",
+  "flying? We had arranged it with her family to go to France for a few days.",
+  "I have always wanted to see Paris and would love to live in there one day.",
+  "Well, we got to the airport and Sara appeared being nervous. I asked her if",
+  "she was okay and she said she was fine, so we continued on to our way.",
+  "We went through passport control and I could see so that Sara wasn't",
+  "keen on going any further. Just then, a voice announced: 'We regret it to",
+  "inform passengers that Flight 114 to France is been cancelled.' That was",
+  "our flight! Sarah said she was glad because of she was too frightened to",
+  "fly anyway! So, we all went to home. That was the end of that trip!",
+];
+const SEC_G_ANSWERS = ["be","it","in","being","to","so","it","been","of","to"];
+
+/* ---- H: word formation in paragraph ---- */
+const SEC_H = [
+  {before:"It's not always easy being a", cap:"TOUR", after:". You spend half your", ans:["tourist"]},
+  {before:"time making", cap:"ARRANGE", after:"for your holiday and the other half", ans:["arrangements"]},
+  {before:"worrying about sticking to the", cap:"TIME", after:". I think it's relaxing", ans:["timetable"]},
+  {before:"sometimes to spend a holiday at home. There are no", cap:"CULTURE", after:"", ans:["cultural"]},
+  {before:"problems, you don't need someone to be the", cap:"PHOTOGRAPH", after:"and", ans:["photographer"]},
+  {before:"you know that the local", cap:"INHABIT", after:"are always friendly!", ans:["inhabitants"]},
+];
+
+/* ---- I: change the form of the word when necessary ---- */
+const SEC_I = [
+  {before:"Beijing has changed so much in the last few years that it's almost", cap:"RECOGNISE", after:".", ans:["unrecognisable"]},
+  {before:"The number of cars", cap:"WORLD", after:"is about a billion and is increasing all the time.", ans:["worldwide"]},
+  {before:"The new maglev trains run on a completely", cap:"DIFFER", after:"system from ordinary trains.", ans:["different"]},
+  {before:"Living in a foreign country really does", cap:"BROAD", after:"your horizons.", ans:["broaden"]},
+  {before:"I can't find a", cap:"DIRECT", after:"flight from London to Delhi so I've booked one that changes in Frankfurt.", ans:["direct"]},
+  {before:"All passengers must complete a visa form upon", cap:"ARRIVE", after:"at Singapore airport.", ans:["arrival"]},
+  {before:"You can still see old milestones by the side of the road in England, showing the", cap:"DISTANT", after:"to the nearest town.", ans:["distance"]},
+  {before:"The Museum of Transport has a full-sized jet plane next to the", cap:"ENTER", after:".", ans:["entrance"]},
+];
+
+/* ---- generic MCQ section builder ---- */
+function buildMCQ(containerId, items){
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map((it,i)=>`
+    <div class="mcq-item" data-i="${i}">
+      <div class="mcq-q"><span class="qnum">${i+1}.</span>${it.t.replace('______','<span class="blank">______</span>')}</div>
+      <div class="mcq-opts">
+        ${it.o.map((o,oi)=>`<button data-oi="${oi}">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}
+      </div>
+    </div>`).join('');
+  el.querySelectorAll('.mcq-item').forEach((itemEl,i)=>{
+    itemEl.querySelectorAll('.mcq-opts button').forEach((btn,oi)=>{
+      btn.addEventListener('click', ()=>{
+        itemEl.querySelectorAll('.mcq-opts button').forEach(b=>b.classList.remove('selected'));
+        btn.classList.add('selected');
+        items[i].picked = oi;
+      });
+    });
+  });
+}
+function checkMCQ(containerId, items, scoreId){
+  const el = document.getElementById(containerId);
+  let score = 0;
+  el.querySelectorAll('.mcq-item').forEach((itemEl,i)=>{
+    const it = items[i];
+    itemEl.querySelectorAll('.mcq-opts button').forEach((btn,oi)=>{
+      btn.classList.remove('correct','wrong');
+      if(oi===it.a) btn.classList.add('correct');
+      else if(it.picked===oi) btn.classList.add('wrong');
+    });
+    if(it.picked===it.a) score++;
+  });
+  document.getElementById(scoreId).textContent = `Score: ${score} / ${items.length}`;
+}
+
+/* ---- generic fill-in section builder ---- */
+function buildFill(containerId, items, opts={}){
+  const el = document.getElementById(containerId);
+  el.innerHTML = items.map((it,i)=>`
+    <div class="fill-row" data-i="${i}">
+      <span class="qn">${i+1}.</span>
+      <span>${it.before}</span>
+      ${it.cap ? `<span class="cap-word">${it.cap}</span>` : ''}
+      ${it.italic ? `<span class="italic-hint">${it.italic}</span>` : ''}
+      <input type="text" ${opts.small ? 'style="width:90px"' : ''}>
+      <span>${it.after}</span>
+      <span class="correct-answer" style="display:none;"></span>
+    </div>`).join('');
+}
+function checkFill(containerId, items, scoreId){
+  const el = document.getElementById(containerId);
+  let score = 0;
+  el.querySelectorAll('.fill-row').forEach((row,i)=>{
+    const it = items[i];
+    const input = row.querySelector('input');
+    const val = input.value.trim().toLowerCase();
+    const ok = it.ans.some(a=>a.toLowerCase()===val);
+    input.classList.remove('correct','incorrect');
+    input.classList.add(ok ? 'correct' : 'incorrect');
+    const answerSpan = row.querySelector('.correct-answer');
+    if(!ok){
+      answerSpan.style.display = 'inline';
+      answerSpan.textContent = '→ ' + it.ans[0];
+    } else {
+      answerSpan.style.display = 'none';
+    }
+    if(ok) score++;
+  });
+  document.getElementById(scoreId).textContent = `Score: ${score} / ${items.length}`;
+}
+
+/* ---- G builder: click the extra word ---- */
+let gPicks = new Array(SEC_G_LINES.length).fill(null);
+function buildG(){
+  const el = document.getElementById('gText');
+  el.innerHTML = SEC_G_LINES.map((line,li)=>{
+    const words = line.split(' ');
+    const spans = words.map((w,wi)=>
+      `<span class="gword" data-li="${li}" data-wi="${wi}">${w}</span>`
+    ).join(' ');
+    return `<span class="gline"><span class="qn">${li+1}.</span>${spans}</span>`;
+  }).join('');
+  el.querySelectorAll('.gword').forEach(sp=>{
+    sp.addEventListener('click', ()=>{
+      const li = Number(sp.dataset.li);
+      el.querySelectorAll(`.gword[data-li="${li}"]`).forEach(s=>s.classList.remove('picked'));
+      sp.classList.add('picked');
+      gPicks[li] = sp;
+    });
+  });
+}
+function checkG(){
+  const el = document.getElementById('gText');
+  let score = 0;
+  SEC_G_LINES.forEach((line,li)=>{
+    const answer = SEC_G_ANSWERS[li].toLowerCase();
+    const words = el.querySelectorAll(`.gword[data-li="${li}"]`);
+    words.forEach(sp=> sp.classList.remove('right','miss'));
+    const pickedEl = gPicks[li];
+    const pickedClean = pickedEl ? pickedEl.textContent.toLowerCase().replace(/[^a-z']/g,'') : '';
+    const isCorrect = pickedClean === answer;
+    if(isCorrect){
+      pickedEl.classList.add('right');
+      score++;
+    } else {
+      if(pickedEl) pickedEl.classList.add('miss');
+      // reveal the actual extra word
+      words.forEach(sp=>{
+        const clean = sp.textContent.toLowerCase().replace(/[^a-z']/g,'');
+        if(clean === answer) sp.classList.add('right');
+      });
+    }
+  });
+  document.getElementById('secG-score').textContent = `Score: ${score} / ${SEC_G_LINES.length}`;
+}
+
+/* ---- assemble workbook sections ---- */
+const BOOK_SECTIONS = [
+  {id:'secA', letter:'A', title:'Choose the correct answer', instr:'Chọn đáp án đúng nhất cho mỗi câu.', kind:'mcq'},
+  {id:'secB', letter:'B', title:'Circle the correct word', instr:'Chọn từ đúng trong hai lựa chọn.', kind:'mcq'},
+  {id:'secC', letter:'C', title:'Phrasal verbs — complete with the correct form', instr:'Dùng đúng dạng của từ trong khung để hoàn thành câu.', kind:'fillC'},
+  {id:'secD', letter:'D', title:'Rewrite using a phrasal verb', instr:'Viết lại cụm động từ phù hợp thay cho phần in nghiêng, thêm từ cần thiết.', kind:'fillD'},
+  {id:'secE', letter:'E', title:'Phrases and collocations', instr:'Điền một từ thích hợp vào mỗi chỗ trống.', kind:'fillE'},
+  {id:'secF', letter:'F', title:'Word patterns — choose the correct answer', instr:'Chọn đáp án đúng theo cấu trúc động từ.', kind:'mcq'},
+  {id:'secG', letter:'G', title:'Find the extra word in each line', instr:'Nhấn vào từ thừa trong mỗi dòng của câu chuyện “The cancelled trip”.', kind:'g'},
+  {id:'secH', letter:'H', title:'Word formation', instr:'Dùng từ gợi ý (viết hoa) để tạo từ phù hợp cho mỗi chỗ trống.', kind:'fillH'},
+  {id:'secI', letter:'I', title:'Change the form of the word when necessary', instr:'Đổi dạng từ trong ngoặc nếu cần thiết.', kind:'fillH'},
+];
+
+function buildBookUI(){
+  const jump = document.getElementById('jumpnav');
+  jump.innerHTML = BOOK_SECTIONS.map(s=>`<a href="#${s.id}">${s.letter}</a>`).join('');
+
+  const wrap = document.getElementById('bookSections');
+  wrap.innerHTML = BOOK_SECTIONS.map(s=>`
+    <div class="exsec" id="${s.id}">
+      <div class="exsec-head"><span class="exsec-letter">${s.letter}</span><span class="exsec-title">${s.title}</span></div>
+      <div class="exsec-instr">${s.instr}</div>
+      <div class="exsec-body" id="${s.id}-body"></div>
+      ${s.kind==='g' ? `<div class="gtext" id="gText"></div>` : ''}
+      <div class="checkbar">
+        <button class="check-btn" id="${s.id}-check">Check answers</button>
+        <span class="result-tag" id="${s.id}-score"></span>
+      </div>
+    </div>
+  `).join('');
+
+  // A
+  buildMCQ('secA-body', SEC_A);
+  document.getElementById('secA-check').addEventListener('click', ()=>checkMCQ('secA-body', SEC_A, 'secA-score'));
+  // B
+  buildMCQ('secB-body', SEC_B);
+  document.getElementById('secB-check').addEventListener('click', ()=>checkMCQ('secB-body', SEC_B, 'secB-score'));
+  // F
+  buildMCQ('secF-body', SEC_F);
+  document.getElementById('secF-check').addEventListener('click', ()=>checkMCQ('secF-body', SEC_F, 'secF-score'));
+
+  // C
+  document.getElementById('secC-body').innerHTML = `<div class="bank">${SEC_C_BANK.map(w=>`<span>${w}</span>`).join('')}</div>`;
+  const cListWrap = document.createElement('div');
+  cListWrap.id = 'secC-list';
+  document.getElementById('secC-body').appendChild(cListWrap);
+  buildFill('secC-list', SEC_C);
+  document.getElementById('secC-check').addEventListener('click', ()=>checkFill('secC-list', SEC_C, 'secC-score'));
+
+  // D
+  buildFill('secD-body', SEC_D);
+  document.getElementById('secD-check').addEventListener('click', ()=>checkFill('secD-body', SEC_D, 'secD-score'));
+
+  // E
+  buildFill('secE-body', SEC_E, {small:true});
+  document.getElementById('secE-check').addEventListener('click', ()=>checkFill('secE-body', SEC_E, 'secE-score'));
+
+  // G
+  buildG();
+  document.getElementById('secG-check').addEventListener('click', checkG);
+
+  // H
+  buildFill('secH-body', SEC_H, {small:true});
+  document.getElementById('secH-check').addEventListener('click', ()=>checkFill('secH-body', SEC_H, 'secH-score'));
+
+  // I
+  buildFill('secI-body', SEC_I, {small:true});
+  document.getElementById('secI-check').addEventListener('click', ()=>checkFill('secI-body', SEC_I, 'secI-score'));
+}
+buildBookUI();
+</script>
+</body>
+</html>
